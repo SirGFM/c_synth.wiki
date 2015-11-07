@@ -1,83 +1,14 @@
-Welcome to the c_synth wiki!
+c_synth is a software synthesizer written in C. This library, when complete, will
+be able to compile songs, render them into memory (either per track or as a single
+track) and stream the song as requested by the user.
 
-The wiki is still lacking lots of info, since I'm still writing it. I'll definitely finish it... someday...
+The language used is based on the
+[Macro Music Language](https://en.wikipedia.org/wiki/Music_Macro_Language) used by
+[SiON](https://sites.google.com/site/sioncenter/), an ActionScript3 software
+synthesizer library.
 
-## Playing notes
-
-Notes are describe with letters from 'a' to 'g', with the usual notation, i.e.:
-
-| Character | Note        | 
-|:---------:|:-----------:|
-| 'c'       | Do          |
-| 'd'       | Re          |
-| 'e'       | Mi          |
-| 'f'       | Fa          |
-| 'g'       | So          |
-| 'a'       | La          |
-| 'b'       | Ti          |
-
-Also, the letter 'r' represent a pause.
-
-Example: `c d e f r f f`
-
-# Setting a note duration
-
-...
-
-## MML Grammar
-
-Bellow is defined the grammar recognized by this synthesizer. The start symbol is 'Audio'.
-
-List of nonterminal symbols:
-* Audio
-* BPM
-* done
-* tracks
-* track
-* sequence
-* mod
-* note (all lower case)
-* loop
-
-List of terminal symbols:
-* 't'
-* ';'
-* '$'
-* '['
-* ']'
-* 'l' (lower case 'L')
-* 'o'
-* '<'
-* '>'
-* 'v'
-* '('
-* ','
-* ')'
-* 'q'
-* 'p'
-* '%'
-* [0-9] (<u>num</u>, for simplicity)
-* ['a'-'g'] | 'r' (</u>NOTE</u>, for simplicity, and all upper case)
-* '.'
-* eof
-* eos (end of string, either a '\0' or when the length of the string is reached)
-* '' (i.e., the empty string)
-
-List of production rules:
-* Audio -> BPM tracks done
-* BPM -> 't' <u>num</u> | ''
-* done -> eof | eos
-* tracks -> track ( ';' track )*
-* track -> sequence? '$' sequence | sequence
-* sequence -> (mod | note | loop )*
-* loop -> '[' sequence ']' <u>num</u>?
-* mod -> 'l' <u>num</u>
-* mod -> 'o' <u>num</u>
-* mod -> '<'
-* mod -> '>'
-* mod -> 'v' <u>num</u>
-* mod -> 'v' '(' <u>num</u> ',' <u>num</> ')'
-* mod -> 'q' <u>num</u>
-* mod -> 'p' <u>num</u>
-* mod -> '%' <u>num</u>
-* note -> <u>NOTE</u> <u>num</u>? '.'*
+The library is still under development. It's still missing a "noise" wave (useful
+for percussion) and it can only render individual tracks. The current
+[master](https://github.com/SirGFM/c_synth) is quite old, and most of its features
+has already been refactored into the
+[devel](https://github.com/SirGFM/c_synth/tree/devel) branch.
