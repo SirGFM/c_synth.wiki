@@ -1,14 +1,21 @@
-c_synth is a software synthesizer written in C. This library, when complete, will
-be able to compile songs, render them into memory (either per track or as a single
-track) and stream the song as requested by the user.
+Welcome to the c_synth v2 wiki!
 
-The language used is based on the
-[Macro Music Language](https://en.wikipedia.org/wiki/Music_Macro_Language) used by
-[SiON](https://sites.google.com/site/sioncenter/), an ActionScript3 software
-synthesizer library.
+*NOTE*: c_synth v2 is still a work in progress. It can't be found on the master
+branch (which has no documentation). For now, this wiki is intended at
+describing what the lib's newer version should be like.
 
-The library is still under development. It's still missing a "noise" wave (useful
-for percussion) and it can only render individual tracks. The current
-[master](https://github.com/SirGFM/c_synth) is quite old, and most of its features
-has already been refactored into the
-[devel](https://github.com/SirGFM/c_synth/tree/devel) branch.
+c_synth is a "synthesizer written in c" (hence the name). It's a kind of music
+tracker suite, with tools for parsing songs from a file, synthesize it (i.e.,
+compile it) into a PCM stream and even "render" it into an audio file.
+
+Synthesized songs are meant to sound chiptune-ish and to take up few space on
+the hard drive. Although they might be fully compiled to RAM before playing, a
+parsed song may be incrementally compiled, also requiring few RAM.
+
+The suite uses its own language based on
+[Macro Music Language](https://en.wikipedia.org/wiki/Music_Macro_Language).
+Because of the chiptune-ish nature of the songs, each is composed of separated
+tracks, which loosely represents a channel in a sound chip. Each track has its
+own "instrument", which may be loaded from pre-defined ones and later modified
+at compile time.
+
