@@ -19,3 +19,7 @@ tracks, which loosely represents a channel in a sound chip. Each track has its
 own "instrument", which may be loaded from pre-defined ones and later modified
 at compile time.
 
+The suite is also integral part of [GFraMe](https://github.com/SirGFM/GFraMe),
+as such it has tools to measure how much memory it will need to parse and
+compile a few songs. It is also able to be loaded into a pre-alloced buffer.
+
