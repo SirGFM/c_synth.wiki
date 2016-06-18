@@ -2,7 +2,7 @@
 
 The following image describe the overall structure of the synthesizer:
 
-[ IMAGE (TO BE ADDED) ]
+[ ARCHITECTURE DIAGRAM (TO BE ADDED) ]
 
 Each module shall be released as a separated tools (usually called "offline" or
 standalone tools). The parser, for instance, will be bundled with the c_synth
@@ -14,6 +14,24 @@ encoder may support ogg vorbis and the compiler may support "fun platforms".
 
 
 ## Parser
+
+The parser is the entry point for the synthesizer. It takes an input, written on
+the library's own MML-based language, and parse it into tokens that the compiler
+may use to synthesize the song.
+
+The language defines three objects:
+
+### Instruments
+
+Describes how notes are played. It's composed of a base waveform and an
+envelop.
+
+[ ENVELOP GRAPH: AMPLITUDE x TIME (TO BE ADDED) ]
+
+Each track keeps a local copy of their instrument. Therefore, even though loaded
+instruments are immutable, one can modify a instrument that was loaded into a
+track. Also, instruments may be loaded into track whenever desired (perhaps,
+reverting local modifications).
 
 
 ## Persistent memory
