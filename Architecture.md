@@ -2,17 +2,33 @@
 
 The following image describe the overall structure of the synthesizer:
 
-[ IMAGE ]
+[ IMAGE (TO BE ADDED) ]
+
+Each module shall be released as a separated tools (usually called "offline" or
+standalone tools). The parser, for instance, will be bundled with the c_synth
+library, but will also be used on a tool to analyze the memory requirements for
+a given song.
+
+On later versions, tools may support multiples output formats. Eventually, the
+encoder may support ogg vorbis and the compiler may support "fun platforms".
+
+
+## Parser
 
 
 ## Persistent memory
 
-After the synthesizer is initialized, it will reserve some of its memory for
-storing the parsed objects. This information shall be kept for as long as the
-parser is loaded and it's looked up when an unknown symbol is found during
-parsing.
+During initialization, some memory must be reserved for objects. It will be used
+to store songs and instruments throughout the synthesizer's execution. Also, for
+lack of better place, macros (which are temporary and only exist while a single
+song is rendered) are stored inside this memory.
 
-This area is divided into two "tables": the INSTRUMENT TABLE and the SONG TABLE.
+Its important to note that the synthesizer will search this region to check if a
+given object (usually an instrument) has already been loaded/exists. Also, the
+offline tool [ INSERT TOOL NAME ] can be used to determine how much memory is
+required for parsing a list of songs.
+
+The persistent memory is divided into the following sub-regions:
 
 ### INSTRUMENT TABLE
 
