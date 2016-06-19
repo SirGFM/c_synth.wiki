@@ -67,6 +67,18 @@ tokens to count how many iterations should be done.
 
 ### Macros
 
+c_synth macros are really similar to C macros. A macro defines sequences of
+tokens that shall be output whenever they it's parsed. Different from an
+instrument, a macro may be used to ease loading an instrument and playing a few
+notes with it.
+
+This feature can be highly desired for percussion tracks, since they are usually
+defined by "single tone instruments" (e.g., snare, cymbal, tones, hi-hat) which
+are achieved by playing a specific note with specifics configurations.
+
+Different from instruments, macros are temporary and only last until the parsing
+of the current track is complete.
+
 
 ## Persistent memory
 
