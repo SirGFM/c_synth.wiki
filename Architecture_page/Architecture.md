@@ -108,7 +108,7 @@ format. Usually, the song is compiled into a playable bitstream, encoded in PCM
 > Reference: https://bigevilcorporation.co.uk/2012/09/03/sega-megadrive-10-sound-part-i-the-psg-chip/
 
 
-# Encoder
+## Encoder
 
 This module is only intended for offline use. It takes the song's bitstream and
 encode it into a new format, usually for exporting the song. One such format is
