@@ -1,5 +1,5 @@
 # Architecture
-* [Overview](#Overview)
+* [[Overview|#overview]]
 ## Parser
 ### Instruments
 ### Songs/Tracks
