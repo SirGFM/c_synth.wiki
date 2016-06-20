@@ -87,3 +87,30 @@ of the current track is complete.
 This region is used to store instruments and songs, as they are parsed and
 loaded into memory.
 
+
+## Compiler
+
+The compiler takes a song in "tokenized form" and converts it to a playable
+format. Usually, the song is compiled into a playable bitstream, encoded in PCM
+(Pulse Code Modulation).
+
+**Note for future self:** About sounds on the Sega Genesis/Megadrive
+> Seems like the m68k doesn't actually directly loads "samples" into its YM2612.
+> The Z80 actually runs its own sequencer which writes the song to a SN76489 (a
+> sound chip with 3 square waves and a noise generator) and, I'm guessing, to
+> the YM2612...
+> 
+> Since this sequencer must be written per game, it should be an implementation
+> of the compiler, and I wonder if it wouldn't be able to decompress songs...
+> Maybe the m68k should decompress the song during loading screen/zones and just
+> change some pointers/load some data to the Z80...
+> 
+> Reference: https://bigevilcorporation.co.uk/2012/09/03/sega-megadrive-10-sound-part-i-the-psg-chip/
+
+
+# Encoder
+
+This module is only intended for offline use. It takes the song's bitstream and
+encode it into a new format, usually for exporting the song. One such format is
+the Waveform Audio File Format (WAVE).
+
