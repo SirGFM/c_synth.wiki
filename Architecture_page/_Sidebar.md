@@ -1,9 +1,9 @@
 # Architecture
-* [[Overview|#overview]]
-## Parser
-### Instruments
-### Songs/Tracks
-### Macros
-## Persistent memory
-## Compiler
-## Encoder
+* [[Overview|Architecture#overview]]
+* [[Parser|Architecture#parser]]
+..*  [[Instruments|Architecture#instruments]]
+..*  [[Songs/Tracks|Architecture#songstracks]]
+..*  [[Macros|Architecture#macros]]
+* [[Persistent memory|Architecture#persistent-memory]]
+* [[Compiler|Architecture#compiler]]
+* [[Encoder|Architecture#encoder]]
