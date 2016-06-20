@@ -33,7 +33,7 @@ instruments are immutable, one can modify a instrument that was loaded into a
 track. Also, instruments may be loaded into track whenever desired (perhaps,
 reverting local modifications).
 
-### Tracks
+### Songs/Tracks
 
 Sequence of tokens used to synthesize a song. Each track has its own local
 instrument, which may be modified as desired.
@@ -65,6 +65,8 @@ Different from instruments, tracks aren't immutable. The compiler may operate on
 the track itself in a "non-destructive" way. Usually, it will simply modify flow
 tokens to count how many iterations should be done.
 
+A song is nothing more than a collection of tracks.
+
 ### Macros
 
 c_synth macros are really similar to C macros. A macro defines sequences of
@@ -82,37 +84,6 @@ of the current track is complete.
 
 ## Persistent memory
 
-During initialization, some memory must be reserved for objects. It will be used
-to store songs and instruments throughout the synthesizer's execution. Also, for
-lack of better place, macros (which are temporary and only exist while a single
-song is rendered) are stored inside this memory.
-
-Its important to note that the synthesizer will search this region to check if a
-given object (usually an instrument) has already been loaded/exists. Also, the
-offline tool [ INSERT TOOL NAME ] can be used to determine how much memory is
-required for parsing a list of songs.
-
-The persistent memory is divided into the following sub-regions:
-
-### INSTRUMENT TABLE
-
-The language specifies a format to declare and load instruments into a track.
-Those are configurations for track's envelope, describing its initial and final
-amplitude, the waver form and so on.
-
-Instruments can either be loaded before hand (e.g., in a separated file) or per
-song. Either way, they will all be stored into this table, in a global scope.
-This results in a restriction: no two songs may define the same instrument. One
-may define a file as a dependency for multiple songs, and define all instruments
-into this single location.
-
-After loading instruments into this table, they became immutable. However, each
-track has its own instrument which may be modified on execution time (i.e.,
-during the compilation process). This allows a single track to load different
-instruments on different parts of a song, and also allows it to modify a
-previous loaded instrument into a new one.
-
-### SONG TABLE
-
-TODO
+This region is used to store instruments and songs, as they are parsed and
+loaded into memory.
 
