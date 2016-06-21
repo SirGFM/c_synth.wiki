@@ -2,7 +2,7 @@
 
 The following image describe the overall structure of the synthesizer:
 
-> [[img/c_synth-arch.png|Architecture overview]]
+> [[../img/c_synth-arch.png|Architecture overview]]
 > Blocks in white are either input or output of the synthesizer
 
 Each module shall be released as a separated tools (usually called "offline" or
@@ -27,8 +27,7 @@ The language defines three objects:
 Describes how notes are played. It's composed of a base waveform and an
 envelop.
 
-[ ENVELOP GRAPH: AMPLITUDE x TIME (TO BE ADDED) ]
-> [[img/c_synth-arch.png|Envelop graph of amplitude x time]]
+> [[../img/c_synth-arch.png|Envelop graph of amplitude x time]]
 > This is only the note's envelope. Each instrument also has an volume envelop
 > (which may be either a constant or linear volume). The final volume for each
 > sample is actually: ` volume sample * note envelop * volume envelop `
