@@ -37,10 +37,31 @@ extensions may be placed on the next measure.
 
     **NOTE_EXTENSION_TK** = **TBD**
 
-* **INSTRUMENT_TK:** A instrument (i.e., collection of note modifiers) that
+* **OCTAVE_TK:** Set the octave of notes, '1' being the lowest and '8' the
+highest. This takes effect only during parsing.
+
+    **OCTAVE_TK** = 'o' ( '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' (
+
+* **DURATION_TK:** Set the default duration of notes.
+
+    **DURATION_TK** = 'l' DURATION
+
+* **LOAD_TK:** Load an instrument into a track. This takes effect on "synthesize
+time" (instead of during parsing), so it affect notes within a loop.
+
+    **LOAD_TK** = **TBD** (e.g., "load(" NAME ')' )
+
+* **INSTRUMENT_TK:** An instrument (i.e., collection of note modifiers) that
 might be loaded into a track.
 
-    **INSTRUMENT_TK** = **TBD** (e.g., "inst(" NAME ")" )
+    **INSTRUMENT_TK** = **TBD** (e.g., "inst(" NAME ')' )
+
+*ENVELOPE_TK*
+*WAVE_TK*
+*PANNING_TK*
+*ATTACK_TK*
+*KEYOFF_TK*
+*RELEASE_TK*
 
 *END_TK*
 *REPEAT_TK*
@@ -50,15 +71,6 @@ might be loaded into a track.
 *LOOP_START_TK*
 *LOOP_END_TK*
 *COUNT*
-*OCTAVE_TK*
-*DURATION_TK*
-*ENVELOPE_TK*
-*WAVE_TK*
-*PANNING_TK*
-*ATTACK_TK*
-*KEYOFF_TK*
-*RELEASE_TK*
-*LOAD_TK*
 
 ## Parser productions
 
