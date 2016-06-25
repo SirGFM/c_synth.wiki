@@ -4,9 +4,28 @@ The language recognized by the parser is a variant of
 ([Macro Music Language](https://en.wikipedia.org/wiki/Music_Macro_Language)).
 It's intended to be a form of musical notation readable by anyone.
 
-The language (the parser, actually) forces each track to respect the song's time
-signature. This aims to simplify parsing a MML song into a sheet music, if
-desired.
+As such, the parser enforces the time signature by breaking a track into
+measures. If this were to be implemented within the grammar, it would get too
+complex. For this production, as well as others with similar restrictions, a
+lazier, informal, and simpler to read approach was taken: restrictions are
+annotated within rules.
+
+On the following pages you'll find the formal description of the language. For
+some, it might help when trying to understand parsing errors. For others,
+however, the [[Examples]] page may be a better place to understand the language.
+
+The [[Token dictionary|Language_tdictionary]] may also be of interest, since it
+describes how parameters are interpreted when following (or next to) terminal
+symbols.
+
+## Sub-pages
+
+* [[Terminal symbols|Language_tsymbols]]
+* [[Parser production rules|Language_productions]]
+* [[Token dictionary|Language_tdictionary]]
+* [[Syntax
+
+---
 
 Bellow is the formal description of the language. Each production is expressed
 as a regular expression, where bold terms represents terminal symbols. The lexer
@@ -66,7 +85,8 @@ semitones).
     **DECREASE_OCTAVE_TK** = '<'
 
 * **DURATION_TK:** Set the default duration of notes. Must be followed by a
-valid DURATION.
+valid duration (i.e., a power of two number followed by any number of
+HALF_DURATION_TK).
 
     **DURATION_TK** = 'l'
 
@@ -153,7 +173,9 @@ starts getting quieter.
 
 This section defines all production rules used by the parser. There are also
 annotations of all restrictions imposed on the implementation, but which aren't
-described on the actual language.
+described on the actual language. Some of those definitions may not make a lot
+of sense from a grammatical point of view, however it really helps when thinking
+about the implementation.
 
 Start symbol: INPUT
 
@@ -184,16 +206,33 @@ composed by multiple measures) and parser configuration.
 
     PARSER_UNIT = PARSER_MODIFIER | LOOP | MEASURE
 
-PARSER_MODIFIER ::= *BPM_TK* | *KEY_TK* | *TEMPO_TK* | TRACK_MODIFIER, this production should (ideally) be sync'ed in all tracks
+* **PARSER_MODIFIER:** Restrict modification of some parser parameters to the
+beginning of a MEASURE. Also, ideally, this production should be synchronized on
+all tracks.
 
-LOOP ::= *LOOP_START_TK* MEASURE+ *LOOP_END_TK* *COUNT*?
+    PARSER_MODIFIER = **BPM_TK** **NUMBER** | *KEY_TK* **NUMBER** **NUMBER** |
+**TEMPO_TK** **NUMBER** | TRACK_MODIFIER | NOTE_MODIFIER
 
-MEASURE ::= (TRACK_MODIFIER | NOTE_MODIFIER | NOTE )+, SUM(NOTE.DURATION) == TEMPO
+* **LOOP:** Define a section/phrase that should loop a few times.
 
-TRACK_MODIFIER ::= *OCTAVE_TK* | *DURATION_TK*
+    LOOP = **LOOP_START_TK** MEASURE+ **LOOP_END_TK** **NUMBER**?
 
-NOTE_MODIFIER ::= *ENVELOPE_TK* | *WAVE_TK* | *PANNING_TK* | *ATTACK_TK* | *KEYOFF_TK* | *RELEASE_TK* | *LOAD_TK*
+* **MEASURE:** A single measure. The sum of its notes' duration must be exactly
+the assigned time signature.
 
-NOTE ::= *NOTE_TK* *DURATION*? ( *NOTE_EXTENSION_TK* *DURATION*? )*
+    MEASURE = (TRACK_MODIFIER | NOTE_MODIFIER | NOTE )+
+
+* **TRACK_MODIFIER:** Modifies how notes are parsed into the track. This takes
+place only during parsing.
+
+    TRACK_MODIFIER ::= **OCTAVE_TK** **NUMBER** | **DURATION_TK** **NUMBER**
+**HALF_DURATION** * | **INCREASE_OCTAVE_TK** | **DECREASE_OCTAVE_TK**
+
+* **NOTE_MODIFIER:** Modifies how notes are synthesized. This takes effects
+notes individually while synthesizing them.
+
+    NOTE_MODIFIER = **ENVELOPE_TK** **NUMBER** **NUMBER**? | **WAVE_TK** | **PANNING_TK** **NUMBER** | **ATTACK_TK** **NUMBER** | **KEYOFF_TK** **NUMBER** | *RELEASE_TK** **NUMBER** | **LOAD_TK** **STRING**
+
+NOTE ::= **NOTE_TK** **NUMBER** **HALF_DURATION_TK**? ( **NOTE_EXTENSION_TK** **NUMBER** **HALF_DURATION_TK**? )*
 
 
