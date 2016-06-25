@@ -18,59 +18,136 @@ production rule is accompanied by a short description, so it's worth a read even
 if you don't understand the notation. (I'll be sure to use something better
 later... Like syntax diagrams!)
 
-## Lexer productions
+
+## Terminal symbols
+
+Other than listing every terminal symbol recognized by the token, the section
+also describes regular expressions for each symbol.
 
 * **NOTE_TK:** A musical note. If not followed by its duration, will use the
-current one. 'r' stands for 'rest', the others are the usual letter notation.
+current default one. 'r' stands for 'rest', the others follow the usual letter
+notation.
 
     **NOTE_TK** = 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'r'
 
-* **DURATION:** The note's duration. 1 stands for whole note , 2 for half note,
-4 for quater note and so on. The number may be followed by a number of '.'s,
-where each one adds half the original duration (i.e., 4. = 4 + 8).
+* **HALF_DURATION_TK:** Extends the note duration by one-half. Consecutive
+symbols extends **the extension** by one-half. Ex.: 4. = 4 + 8; 4.. = 4 + 8 + 16
 
-    **DURATION** = ( '1' | '2' | '4' | '8' | '16' | '32' | '64' ) '.'*
+    **HALF_DURATION_TK** = '.'
 
 * **NOTE_EXTENSION_TK:** Extends the previous note. Effectively, it's as if the
 note duration is the sum of its own duration to the extension's one. However,
 extensions may be placed on the next measure.
 
-    **NOTE_EXTENSION_TK** = **TBD**
+    **NOTE_EXTENSION_TK** = '^'
 
-* **OCTAVE_TK:** Set the octave of notes, '1' being the lowest and '8' the
-highest. This takes effect only during parsing.
+* **SHARP_TK:** Sharp accidental (raises the pitch of a note by one semitone).
 
-    **OCTAVE_TK** = 'o' ( '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' (
+    **SHARP_TK** = '+'
 
-* **DURATION_TK:** Set the default duration of notes.
+* **FLAT_TK:** Flat accidental (lowers the pitch of a note by one semitone).
 
-    **DURATION_TK** = 'l' DURATION
+    **FLAT_TK** = '-'
+
+* **OCTAVE_TK:** Set the octave of notes. Should be followed by a number between
+'1' and '8', ranging from the lowest octave to the highest. This only affect
+notes during parsing.
+
+    **OCTAVE_TK** = 'o'
+
+* **INCREASE_OCTAVE:** Increases the octave (i.e., raises the note's pitch by 12
+semitones).
+
+    **INCREASE_OCTAVE** = '>'
+
+* **DECREASE_OCTAVE:** Decreases the octave (i.e., lowers the note's pitch by 12
+semitones).
+
+    **DECREASE_OCTAVE** = '<'
+
+* **DURATION_TK:** Set the default duration of notes. Must be followed by a
+valid DURATION.
+
+    **DURATION_TK** = 'l'
 
 * **LOAD_TK:** Load an instrument into a track. This takes effect on "synthesize
 time" (instead of during parsing), so it affect notes within a loop.
 
-    **LOAD_TK** = **TBD** (e.g., "load(" NAME ')' )
+    **LOAD_TK** = 'j'
 
 * **INSTRUMENT_TK:** An instrument (i.e., collection of note modifiers) that
 might be loaded into a track.
 
-    **INSTRUMENT_TK** = **TBD** (e.g., "inst(" NAME ')' )
+    **INSTRUMENT_TK** = 'i'
 
-*ENVELOPE_TK*
-*WAVE_TK*
-*PANNING_TK*
-*ATTACK_TK*
-*KEYOFF_TK*
-*RELEASE_TK*
+* **ENVELOPE_TK:**  Determines how the note volume is enveloped, from key on to
+key off.
 
-*END_TK*
-*REPEAT_TK*
-*BPM_TK*
-*KEY_TK*
-*TEMPO_TK*
-*LOOP_START_TK*
-*LOOP_END_TK*
-*COUNT*
+    **ENVELOPE_TK** = 'v'
+
+* **WAVE_TK:** Defines which waveform is to be used when synthesizing.
+
+    **WAVE_TK** = 'w'
+
+* **PANNING_TK:** Defines how the volume gets distributed between both channels
+(if synthesizing in stereo).
+
+    **PANNING_TK** = 'p'
+
+* **ATTACK_TK:** Defines how long it takes the note to get from rest to full
+volume,
+
+    **ATTACK_TK** = 't'
+
+* **KEYOFF_TK:** Defines how long until the playing note is "released" and
+starts getting quieter.
+
+    **KEYOFF_TK** = 'k'
+
+* **RELEASE_TK:** Defines how long until a released note goes completely quiet.
+
+    **RELEASE_TK** = 'q'
+
+* **REPEAT_TK:**  Defines the repetition point for a track.
+
+    **REPEAT_TK** = '$'
+
+* **LOOP_START_TK:** Defines the start of a loop
+
+    **LOOP_START_TK** = '['
+
+* **LOOP_END_TK:** Defines the end of a loop
+
+    **LOOP_END_TK** = ']'
+
+* **MACRO_TK:** Starts recording a macro
+
+    **MACRO_TK** = 'm'
+
+* **END_TK:** Marks the end of a logical section: a macro, a track or an instrument.
+
+    **END_TK** = ';'
+
+* **BPM_TK:** Defines the song BPM.
+
+    **BPM_TK** = 'B'
+
+* **KEY_TK:** Defines the song base key signature.
+
+    **KEY_TK** = 'K'
+
+* **TEMPO_TK:** Defines the song time signature
+
+    **TEMPO_TK** = 'T'
+
+* **STRING:** A string.
+
+    **STRING** = '_' [ 'a'-'z' 'A'-'Z' '0'-'9' ]*
+
+* **NUMBER:** A number.
+
+    **NUMBER** = [ '1'-'9' ] [ '0'-'9' ]* | '0'
+
 
 ## Parser productions
 
