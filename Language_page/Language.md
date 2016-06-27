@@ -14,7 +14,7 @@ use-cases, this page describes the language's grammar.
 Click on a production to expand its description. 
 
 <details>
-  <summary>INPUT = INSTRUMENT* SONG?</summary>
+  <summary>INPUT = INSTRUMENT\* SONG?</summary>
   Either an input string or a file. It's the grammar's starting symbol.
 </details>
 
@@ -31,7 +31,7 @@ Click on a production to expand its description.
 </details>
 
 <details>
-  <summary>TRACK = PARSER_UNIT* **REPEAT_TK**? PARSER_UNIT+ **END_TK**
+  <summary>TRACK = PARSER_UNIT\* **REPEAT_TK**? PARSER_UNIT+ **END_TK**
   </summary>
   A single track in a song. Each track has its own envelop, which can either be
   modified manually or loaded from an instrument.
@@ -45,21 +45,19 @@ Click on a production to expand its description.
 </details>
 
 <details>
-  <summary>PARSER_MODIFIER = **BPM_TK** **NUMBER**
-  * PARSER_MODIFIER = *KEY_TK* **NOTE_TK** ( **SHARP_TK** | **FLAT_TK** )?
-  * PARSER_MODIFIER = **TEMPO_TK** **NUMBER** **NUMBER**
+  <summary>PARSER_MODIFIER = **BPM_TK** **NUMBER**  
+  PARSER_MODIFIER = **KEY_TK** **NOTE_TK** ( **SHARP_TK** | **FLAT_TK** )?  
+  PARSER_MODIFIER = **TEMPO_TK** **NUMBER** **NUMBER**
   </summary>
-  Modifies the parser. The parameters for each token is interpreted as follows:
-
-  * **BMP_TK:** Followed by the song's speed in beats per second. Defaults to
-  60.
-  * **KEY_TK:** Followed by the note which represents the song's key signature.
-  May be any note **but** "rest". Defaults to 'c'.
-  * **TEMPO_TK:** Followed by the number of beats in a bar and the
-  representation of a beat. Note that the second number is closely related to
-  the BMP. Defaults to 4/4.
-
-  **NOTE:** Ideally, these modifiers should be synchronized on all tracks.
+Modifies the parser. The parameters for each token is interpreted as follows:  
+**BMP_TK:** Followed by the song's speed in beats per second. Defaults to
+60.  
+**KEY_TK:** Followed by the note which represents the song's key signature.
+May be any note **but** "rest". Defaults to 'c'.  
+**TEMPO_TK:** Followed by the number of beats in a bar and the
+representation of a beat. Note that the second number is closely related to
+the BMP. Defaults to 4/4.  
+**NOTE:** Ideally, these modifiers should be synchronized on all tracks.
 </details>
 
 <details>
@@ -78,36 +76,33 @@ Click on a production to expand its description.
 </details>
 
 <details>
-  <summary>TRACK_MODIFIER = **ENVELOPE_TK** **NUMBER** **NUMBER**?
-  * TRACK_MODIFIER = **WAVE_TK** **NUMBER**
-  * TRACK_MODIFIER = **PANNING_TK** **NUMBER**
-  * TRACK_MODIFIER = **ATTACK_TK** **NUMBER**
-  * TRACK_MODIFIER = **KEYOFF_TK** **NUMBER**
-  * TRACK_MODIFIER = **RELEASE_TK** **NUMBER**
-  * TRACK_MODIFIER = **LOAD_TK** **STRING**
+  <summary>TRACK_MODIFIER = **ENVELOPE_TK** **NUMBER** **NUMBER**?  
+  TRACK_MODIFIER = **WAVE_TK** **NUMBER**  
+  TRACK_MODIFIER = **PANNING_TK** **NUMBER**  
+  TRACK_MODIFIER = **ATTACK_TK** **NUMBER**  
+  TRACK_MODIFIER = **KEYOFF_TK** **NUMBER**  
+  TRACK_MODIFIER = **RELEASE_TK** **NUMBER**  
+  TRACK_MODIFIER = **LOAD_TK** **STRING**
   </summary>
-
-  **TODO**
-* **TRACK_MODIFIER:** Modifies how notes are parsed into the track. This takes
+**TODO**  
+**TRACK_MODIFIER:** Modifies how notes are parsed into the track. This takes
 place only during parsing.
 </details>
 
 <details>
-  <summary>NOTE_MODIFIER = **OCTAVE_TK** **NUMBER**
-  * NOTE_MODIFIER = **DURATION_TK** **NUMBER** **HALF_DURATION** *
-  * NOTE_MODIFIER = **INCREASE_OCTAVE_TK**
-  * NOTE_MODIFIER = **DECREASE_OCTAVE_TK**
+  <summary>NOTE_MODIFIER = **OCTAVE_TK** **NUMBER**  
+  NOTE_MODIFIER = **DURATION_TK** **NUMBER** **HALF_DURATION**\*  
+  NOTE_MODIFIER = **INCREASE_OCTAVE_TK**  
+  NOTE_MODIFIER = **DECREASE_OCTAVE_TK**
   </summary>
-
-  **TODO**
-* **NOTE_MODIFIER:** Modifies how notes are synthesized. This takes effects
+**TODO**  
+**NOTE_MODIFIER:** Modifies how notes are synthesized. This takes effects
 notes individually while synthesizing them.
 </details>
 
 <details>
   <summary>NOTE = **NOTE_TK** **NUMBER** **HALF_DURATION_TK**? (
-  **NOTE_EXTENSION_TK** **NUMBER** **HALF_DURATION_TK**? )*</summary>
-
+  **NOTE_EXTENSION_TK** **NUMBER** **HALF_DURATION_TK**? )\*</summary>
   **TODO**
 </details>
 
@@ -168,7 +163,7 @@ List of tokens and their accepted regular expressions:
 
 **TEMPO_TK** = 'T'
 
-**STRING** = '_' [ 'a'-'z' 'A'-'Z' '0'-'9' ]*
+**STRING** = '_' [ 'a'-'z' 'A'-'Z' '0'-'9' ]\*
 
-**NUMBER** = [ '1'-'9' ] [ '0'-'9' ]* | '0'
+**NUMBER** = [ '1'-'9' ] [ '0'-'9' ]\* | '0'
 
