@@ -14,28 +14,36 @@ use-cases, this page describes the language's grammar.
 Click on a production to expand its description. 
 
 <details>
-  <summary>INPUT = INSTRUMENT\* SONG?</summary>
+  <summary>INPUT = INSTRUMENT* SONG?</summary>
   Either an input string or a file. It's the grammar's starting symbol.
 </details>
 
+---
+
 <details>
-  <summary>INSTRUMENT = **INSTRUMENT_TK** **STRING** NOTE_MODIFIER+ **END_TK**
+  <summary>INSTRUMENT = <b>INSTRUMENT_TK</b> <b>STRING</b> NOTE_MODIFIER+ <b>END_TK</b>
   </summary>
   <p>Creates a new instrument. It may be loaded into a track through its
   identifying string.</p>
 </details>
+
+---
 
 <details>
   <summary>SONG = TRACK+</summary>
   <p>A song, which is simply a collection of tracks.</p>
 </details>
 
+---
+
 <details>
-  <summary>TRACK = PARSER_UNIT\* **REPEAT_TK**? PARSER_UNIT+ **END_TK**
+  <summary>TRACK = PARSER_UNIT* <b>REPEAT_TK</b>? PARSER_UNIT+ <b>END_TK</b>
   </summary>
   <p>A single track in a song. Each track has its own envelop, which can either
   be modified manually or loaded from an instrument.</p>
 </details>
+
+---
 
 <details>
   <summary>PARSER_UNIT = PARSER_MODIFIER | LOOP | MEASURE</summary>
@@ -44,10 +52,12 @@ Click on a production to expand its description.
   measure or loop.</p>
 </details>
 
+---
+
 <details>
-  <summary>PARSER_MODIFIER = **BPM_TK** **NUMBER**  
-  PARSER_MODIFIER = **KEY_TK** **NOTE_TK** ( **SHARP_TK** | **FLAT_TK** )?  
-  PARSER_MODIFIER = **TEMPO_TK** **NUMBER** **NUMBER**
+  <summary>PARSER_MODIFIER = <b>BPM_TK</b> <b>NUMBER</b>  
+  PARSER_MODIFIER = <b>KEY_TK</b> <b>NOTE_TK</b> ( <b>SHARP_TK</b> | <b>FLAT_TK</b> )?  
+  PARSER_MODIFIER = <b>TEMPO_TK</b> <b>NUMBER</b> <b>NUMBER</b>
   </summary>
   <p>Modifies the parser. The parameters for each token are interpreted as
   follows:</p>
@@ -62,89 +72,134 @@ Click on a production to expand its description.
   tracks.</p>
 </details>
 
+---
+
 <details>
-  <summary>LOOP = **LOOP_START_TK** MEASURE+ **LOOP_END_TK** **NUMBER**?
+  <summary>LOOP = <b>LOOP_START_TK</b> MEASURE+ <b>LOOP_END_TK</b> <b>NUMBER</b>?
   </summary>
-  A section of a track that should repeat a few times. The number that follows
+  <p>A section of a track that should repeat a few times. The number that follows
   this production is the number of times that the section should be repeated.
-  Defaults to 2 repetitions.
+  Defaults to 2 repetitions.</p>
 </details>
+
+---
 
 <details>
   <summary>MEASURE = (TRACK_MODIFIER | NOTE_MODIFIER | NOTE )+</summary>
-  A single measure on a song. The sum of all note's durations must either equal
+  <p>A single measure on a song. The sum of all note's durations must either equal
   the song's time signature or zero. A measure without notes is useful to add
-  TRACK_MODIFIERs and NOTE_MODIFIERs before a **REPEAT_TK**.
+  TRACK_MODIFIERs and NOTE_MODIFIERs before a <b>REPEAT_TK</b>.</p>
 </details>
 
+---
+
 <details>
-  <summary>TRACK_MODIFIER = **ENVELOPE_TK** **NUMBER** **NUMBER**?  
-  TRACK_MODIFIER = **WAVE_TK** **NUMBER**  
-  TRACK_MODIFIER = **PANNING_TK** **NUMBER**  
-  TRACK_MODIFIER = **ATTACK_TK** **NUMBER**  
-  TRACK_MODIFIER = **KEYOFF_TK** **NUMBER**  
-  TRACK_MODIFIER = **RELEASE_TK** **NUMBER**  
-  TRACK_MODIFIER = **LOAD_TK** **STRING**
+  <summary>TRACK_MODIFIER = <b>ENVELOPE_TK</b> <b>NUMBER</b> <b>NUMBER</b>?  
+  TRACK_MODIFIER = <b>WAVE_TK</b> <b>NUMBER</b>  
+  TRACK_MODIFIER = <b>PANNING_TK</b> <b>NUMBER</b>  
+  TRACK_MODIFIER = <b>ATTACK_TK</b> <b>NUMBER</b>  
+  TRACK_MODIFIER = <b>KEYOFF_TK</b> <b>NUMBER</b>  
+  TRACK_MODIFIER = <b>RELEASE_TK</b> <b>NUMBER</b>  
+  TRACK_MODIFIER = <b>LOAD_TK</b> <b>STRING</b>
   </summary>
-Modifies how the track synthesizes. Those modifications are parsed into actual
-tokens and take effect when synthesizing the song. The parameters for each token
-are interpreted as follows:  
-**ENVELOPE_TK:** The amplitude of notes, in the range 0 (muted) to 100
-(loudest). If two numbers are received, it'll interpolate linearly between both.
-Defaults to 60.  
-**WAVE_TK:** Set the track's waveform. Defaults to 0 (i.e., a square wave).  
-|     Waveform     |  Enumeration  | Integer identifier |  
-|:----------------:|:-------------:|:------------------:|  
-| 12.5% Pulse wave |   WF_12_5_PW  |          0         |  
-|  25% Pulse wave  |    WF_25_PW   |          1         |  
-|  50% Pulse wave  |    WF_50_PW   |          2         |  
-|  75% Pulse wave  |    WF_75_PW   |          3         |  
-|   Triangle wave  |  WF_TRIANGLE  |          4         |  
-|  Saw-tooth wave  |  WF_SAWTOOTH  |          5         |  
-|    White noise   | WF_WHITENOISE |          6         |  
-**PANNING_TK:** Distribution of the track's sounds between the channels. If not
-on stereo mode, this is ignored.  0 outputs everything to the left channel and
-100 outputs everything to the right channel. Defaults to 50.  
-**ATTACK_TK:** How long, as a percentage (in the range [0, 100]) of the note's
-duration until the maximum amplitude is reached. Defaults to 5.  
-**KEYOFF_TK:** How long, as a percentage (in the range [0, 100]) of the note's
-duration until the note starts to fade out (i.e., until it's released). Defaults
-to 70.  
-**RELEASE_TK:** How long, as a percentage (in the range [0, 100]) of the note's
-duration until the note completely fades out (i.e., gets completely silent).
-Defaults to 80.  
-**LOAD_TK:** Load the instrument with the given name into the track.
+  <p>Modifies how the track synthesizes. Those modifications are parsed into actual
+  tokens and take effect when synthesizing the song. The parameters for each token
+  are interpreted as follows:</p>
+  <p><b>ENVELOPE_TK:</b> The amplitude of notes, in the range 0 (muted) to 100
+  (loudest). If two numbers are received, it'll interpolate linearly between both.
+  Defaults to 60.</p>
+  <p><b>WAVE_TK:</b> Set the track's waveform. Defaults to 0 (i.e., a square wave).</p>
+  <table>
+    <tr>
+      <td>Waveform</td>
+      <td>Enumeration</td>
+      <td>Integer identifier </td>
+    </tr>
+    <tr>
+      <td>12.5% Pulse wave</td>
+      <td>WF_12_5_PW</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>25% Pulse wave</td>
+      <td>WF_25_PW</td>
+      <td>1</td>
+    </td>
+    <tr>
+      <td>50% Pulse wave</td>
+      <td>WF_50_PW</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>75% Pulse wave</td>
+      <td>WF_75_PW</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>Triangle wave</td>
+      <td>WF_TRIANGLE</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>Saw-tooth wave</td>
+      <td>WF_SAWTOOTH</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>White noise</td>
+      <td>WF_WHITENOISE</td>
+      <td>6</td>
+    </tr>
+  </table>
+  <p><b>PANNING_TK:</b> Distribution of the track's sounds between the channels. If not
+  on stereo mode, this is ignored.  0 outputs everything to the left channel and
+  100 outputs everything to the right channel. Defaults to 50.</p>
+  <p><b>ATTACK_TK:</b> How long, as a percentage (in the range [0, 100]) of the note's
+  duration until the maximum amplitude is reached. Defaults to 5.</p>
+  <p><b>KEYOFF_TK:</b> How long, as a percentage (in the range [0, 100]) of the note's
+  duration until the note starts to fade out (i.e., until it's released). Defaults
+  to 70.</p>
+  <p><b>RELEASE_TK:</b> How long, as a percentage (in the range [0, 100]) of the note's
+  duration until the note completely fades out (i.e., gets completely silent).
+  Defaults to 80.</p>
+  <p><b>LOAD_TK:</b> Load the instrument with the given name into the track.</p>
 </details>
 
+---
+
 <details>
-  <summary>NOTE_MODIFIER = **OCTAVE_TK** **NUMBER**  
-  NOTE_MODIFIER = **DURATION_TK** **NUMBER** **HALF_DURATION_TK**\*  
-  NOTE_MODIFIER = **INCREASE_OCTAVE_TK**  
-  NOTE_MODIFIER = **DECREASE_OCTAVE_TK**
+  <summary>NOTE_MODIFIER = <b>OCTAVE_TK</b> <b>NUMBER</b>  
+  NOTE_MODIFIER = <b>DURATION_TK</b> <b>NUMBER</b> <b>HALF_DURATION_TK</b>*  
+  NOTE_MODIFIER = <b>INCREASE_OCTAVE_TK</b>  
+  NOTE_MODIFIER = <b>DECREASE_OCTAVE_TK</b>
   </summary>
-Modifies how notes are turned into tokens. Those modifications takes effect only
-when parsing a song. The parameters for each token are interpreted as follows:  
-**OCTAVE_TK:** Changes the octave of parsed notes. 0 is the lowest and 8 is the
-highest. Defaults to 4.  
-**DURATION_TK:** Set the default duration of notes. Each power of two represents
-a time figure (1 = whole note, 2 = half, 4 = quarter, ...). Any number of
-**HALF_DURATION_TK**s may be used to add another one-half to the current
-duration (e.g., 2. = 2 + 4, 4.. = 4 + 8 + 16, ...). Defaults to 4.  
-**INCREASE_OCTAVE_TK:** Increases the octave of parsed notes.  
-**DECREASE_OCTAVE_TK:** Decreases the octave of parsed notes.
+  <p>Modifies how notes are turned into tokens. Those modifications takes effect only
+  when parsing a song. The parameters for each token are interpreted as follows:</p>
+  <p><b>OCTAVE_TK:</b> Changes the octave of parsed notes. 0 is the lowest and 8 is the
+  highest. Defaults to 4.</p>
+  <p><b>DURATION_TK:</b> Set the default duration of notes. Each power of two represents
+  a time figure (1 = whole note, 2 = half, 4 = quarter, ...). Any number of
+  <b>HALF_DURATION_TK</b>s may be used to add another one-half to the current
+  duration (e.g., 2. = 2 + 4, 4.. = 4 + 8 + 16, ...). Defaults to 4.</p>
+  <p><b>INCREASE_OCTAVE_TK:</b> Increases the octave of parsed notes.</p>
+  <p><b>DECREASE_OCTAVE_TK:</b> Decreases the octave of parsed notes.</p>
 </details>
 
+---
+
 <details>
-  <summary>NOTE = **NOTE_TK** ( **SHARP_TK** | **FLAT_TK** ) **NUMBER**?
-  **HALF_DURATION_TK**\* ( **NOTE_EXTENSION_TK** **NUMBER**?
-  **HALF_DURATION_TK**\* )\*</summary>
-  A note in usual letter notation. 'r' stands for rest.  
-  If followed by a number and/or **HALF_DURATION_TK**, it will override the
-  track's default duration.  
-  Although a note's duration must fit within the current measure,
-  **NOTE_EXTENSION_TK**s may be used to extend it into another measure (again,
-  with override-able duration).
+  <summary>NOTE = <b>NOTE_TK</b> ( <b>SHARP_TK</b> | <b>FLAT_TK</b> ) <b>NUMBER</b>?
+  <b>HALF_DURATION_TK</b>* ( <b>NOTE_EXTENSION_TK</b> <b>NUMBER</b>?
+  <b>HALF_DURATION_TK</b>* )*</summary>
+  <p>A note in usual letter notation. 'r' stands for rest.</p>
+  <p>If followed by a number and/or <b>HALF_DURATION_TK</b>, it will override the
+  track's default duration.</p>
+  <p>Although a note's duration must fit within the current measure,
+  <b>NOTE_EXTENSION_TK</b>s may be used to extend it into another measure (again,
+  with override-able duration).</p>
 </details>
+
+---
 
 **TODO:** MACRO    
 
