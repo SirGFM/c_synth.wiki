@@ -8,4 +8,5 @@
 * [[Persistent memory|Architecture#persistent-memory]]
 * [[Compiler|Architecture#compiler]]
 * [[Encoder|Architecture#encoder]]
-# Language
+
+# [[Language]]
