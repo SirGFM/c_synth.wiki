@@ -1,3 +1,4 @@
+# [[Home]]
 # Architecture
 * [[Overview|Architecture#overview]]
 * [[Parser|Architecture#parser]]
@@ -7,3 +8,4 @@
 * [[Persistent memory|Architecture#persistent-memory]]
 * [[Compiler|Architecture#compiler]]
 * [[Encoder|Architecture#encoder]]
+# Language
