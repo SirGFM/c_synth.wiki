@@ -21,27 +21,27 @@ Click on a production to expand its description.
 <details>
   <summary>INSTRUMENT = **INSTRUMENT_TK** **STRING** NOTE_MODIFIER+ **END_TK**
   </summary>
-  Creates a new instrument. It may be loaded into a track through its
-  identifying string.
+  <p>Creates a new instrument. It may be loaded into a track through its
+  identifying string.</p>
 </details>
 
 <details>
   <summary>SONG = TRACK+</summary>
-  A song, which is simply a collection of tracks.
+  <p>A song, which is simply a collection of tracks.</p>
 </details>
 
 <details>
   <summary>TRACK = PARSER_UNIT\* **REPEAT_TK**? PARSER_UNIT+ **END_TK**
   </summary>
-  A single track in a song. Each track has its own envelop, which can either be
-  modified manually or loaded from an instrument.
+  <p>A single track in a song. Each track has its own envelop, which can either
+  be modified manually or loaded from an instrument.</p>
 </details>
 
 <details>
   <summary>PARSER_UNIT = PARSER_MODIFIER | LOOP | MEASURE</summary>
-  Base unit in which songs are written. It's required to force modifications to
-  the parser (e.g., changing the song's key signature) into the start of a
-  measure or loop.
+  <p>Base unit in which songs are written. It's required to force modifications
+  to the parser (e.g., changing the song's key signature) into the start of a
+  measure or loop.</p>
 </details>
 
 <details>
@@ -49,15 +49,17 @@ Click on a production to expand its description.
   PARSER_MODIFIER = **KEY_TK** **NOTE_TK** ( **SHARP_TK** | **FLAT_TK** )?  
   PARSER_MODIFIER = **TEMPO_TK** **NUMBER** **NUMBER**
   </summary>
-Modifies the parser. The parameters for each token are interpreted as follows:  
-**BMP_TK:** Followed by the song's speed in beats per second. Defaults to
-60.  
-**KEY_TK:** Followed by the note which represents the song's key signature.
-May be any note **but** "rest". Defaults to 'c'.  
-**TEMPO_TK:** Followed by the number of beats in a bar and the
-representation of a beat. Note that the second number is closely related to
-the BMP. Defaults to 4/4.  
-**NOTE:** Ideally, these modifiers should be synchronized on all tracks.
+  <p>Modifies the parser. The parameters for each token are interpreted as
+  follows:</p>
+  <p><b>BMP_TK:</b> Followed by the song's speed in beats per second. Defaults
+  to 60.</p>
+  <p><b>KEY_TK:</b> Followed by the note which represents the song's key
+  signature. May be any note <b>but</b> "rest". Defaults to 'c'.</p>
+  <p><b>TEMPO_TK:</b> Followed by the number of beats in a bar and the
+  representation of a beat. Note that the second number is closely related to
+  the BMP. Defaults to 4/4.</p>
+  <p><b>NOTE:</b> Ideally, these modifiers should be synchronized on all
+  tracks.</p>
 </details>
 
 <details>
@@ -91,14 +93,14 @@ are interpreted as follows:
 (loudest). If two numbers are received, it'll interpolate linearly between both.
 Defaults to 60.  
 **WAVE_TK:** Set the track's waveform. Defaults to 0 (i.e., a square wave).  
-|     Waveform     |  Enumeration  | Integer identifier |
-|:----------------:|:-------------:|:------------------:|
-| 12.5% Pulse wave |   WF_12_5_PW  |          0         |
-|  25% Pulse wave  |    WF_25_PW   |          1         |
-|  50% Pulse wave  |    WF_50_PW   |          2         |
-|  75% Pulse wave  |    WF_75_PW   |          3         |
-|   Triangle wave  |  WF_TRIANGLE  |          4         |
-|  Saw-tooth wave  |  WF_SAWTOOTH  |          5         |
+|     Waveform     |  Enumeration  | Integer identifier |  
+|:----------------:|:-------------:|:------------------:|  
+| 12.5% Pulse wave |   WF_12_5_PW  |          0         |  
+|  25% Pulse wave  |    WF_25_PW   |          1         |  
+|  50% Pulse wave  |    WF_50_PW   |          2         |  
+|  75% Pulse wave  |    WF_75_PW   |          3         |  
+|   Triangle wave  |  WF_TRIANGLE  |          4         |  
+|  Saw-tooth wave  |  WF_SAWTOOTH  |          5         |  
 |    White noise   | WF_WHITENOISE |          6         |  
 **PANNING_TK:** Distribution of the track's sounds between the channels. If not
 on stereo mode, this is ignored.  0 outputs everything to the left channel and
@@ -126,22 +128,22 @@ when parsing a song. The parameters for each token are interpreted as follows:
 highest. Defaults to 4.  
 **DURATION_TK:** Set the default duration of notes. Each power of two represents
 a time figure (1 = whole note, 2 = half, 4 = quarter, ...). Any number of
-**HALF_DURATION_TK** may be used to add another one-half to the current duration
-(e.g., 2. = 2 + 4, 4.. = 4 + 8 + 16, ...).   Defaults to 4.  
+**HALF_DURATION_TK**s may be used to add another one-half to the current
+duration (e.g., 2. = 2 + 4, 4.. = 4 + 8 + 16, ...). Defaults to 4.  
 **INCREASE_OCTAVE_TK:** Increases the octave of parsed notes.  
 **DECREASE_OCTAVE_TK:** Decreases the octave of parsed notes.
 </details>
 
 <details>
-  <summary>NOTE = **NOTE_TK** ( **SHARP_TK** | **FLAT_TK** ) **NUMBER**
-  **HALF_DURATION_TK**? ( **NOTE_EXTENSION_TK** **NUMBER** **HALF_DURATION_TK**?
-  )\*</summary>
+  <summary>NOTE = **NOTE_TK** ( **SHARP_TK** | **FLAT_TK** ) **NUMBER**?
+  **HALF_DURATION_TK**\* ( **NOTE_EXTENSION_TK** **NUMBER**?
+  **HALF_DURATION_TK**\* )\*</summary>
   A note in usual letter notation. 'r' stands for rest.  
   If followed by a number and/or **HALF_DURATION_TK**, it will override the
   track's default duration.  
-  Although a note's duration must fit within a measure, **NOTE_EXTENSION_TK**
-  may be used to extend it into another measure (again, with override-able
-  duration).
+  Although a note's duration must fit within the current measure,
+  **NOTE_EXTENSION_TK**s may be used to extend it into another measure (again,
+  with override-able duration).
 </details>
 
 **TODO:** MACRO    
