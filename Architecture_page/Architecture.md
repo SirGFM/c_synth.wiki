@@ -2,7 +2,8 @@
 
 The following image describe the overall structure of the synthesizer:
 
-[ ARCHITECTURE DIAGRAM (TO BE ADDED) ]
+> [[https://github.com/SirGFM/c_synth/wiki/img/c_synth-arch.png|alt=Architecture overview]]
+> Blocks in white are either input or output of the synthesizer
 
 Each module shall be released as a separated tools (usually called "offline" or
 standalone tools). The parser, for instance, will be bundled with the c_synth
@@ -26,7 +27,10 @@ The language defines three objects:
 Describes how notes are played. It's composed of a base waveform and an
 envelop.
 
-[ ENVELOP GRAPH: AMPLITUDE x TIME (TO BE ADDED) ]
+> [[https://github.com/SirGFM/c_synth/wiki/img/c_synth-arch-instrument.png|alt=Envelop graph of amplitude x time]]
+> This is only the note's envelope. Each instrument also has an volume envelop
+> (which may be either a constant or linear volume). The final volume for each
+> sample is actually: ` volume sample * note envelop * volume envelop `
 
 Each track keeps a local copy of their instrument. Therefore, even though loaded
 instruments are immutable, one can modify a instrument that was loaded into a
